@@ -7,18 +7,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
     <style>
         :root { --gold: #c5a059; --dark-bg: #0a0a0a; --glass: rgba(255, 255, 255, 0.05); }
-        body { background-color: var(--dark-bg); color: white; font-family: 'Raleway', sans-serif; margin: 0; padding: 20px; background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); }
-        .container { max-width: 600px; margin: 0 auto; background: var(--glass); padding: 30px; border-radius: 15px; border: 1px solid var(--gold); box-shadow: 0 0 20px rgba(197, 160, 89, 0.2); }
-        h1 { font-family: 'Cinzel', serif; text-align: center; color: var(--gold); letter-spacing: 2px; margin-bottom: 5px; }
-        .timer-container { text-align: center; background: rgba(197, 160, 89, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 25px; border: 1px dashed var(--gold); }
-        #countdown { font-family: 'Cinzel', serif; font-weight: bold; font-size: 1.4em; color: var(--gold); text-shadow: 0 0 10px rgba(197, 160, 89, 0.5); }
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; color: var(--gold); font-weight: bold; font-size: 0.85em; text-transform: uppercase; }
-        input, textarea, select { width: 100%; padding: 12px; background: rgba(0,0,0,0.6); border: 1px solid #444; border-radius: 5px; color: white; box-sizing: border-box; font-family: 'Raleway', sans-serif; font-size: 1em; }
+        body { background-color: var(--dark-bg); color: white; font-family: 'Raleway', sans-serif; margin: 0; padding: 15px; background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); }
+        .container { max-width: 600px; margin: 0 auto; background: var(--glass); padding: 25px; border-radius: 15px; border: 1px solid var(--gold); box-shadow: 0 0 20px rgba(197, 160, 89, 0.2); }
+        h1 { font-family: 'Cinzel', serif; text-align: center; color: var(--gold); letter-spacing: 2px; margin-bottom: 5px; font-size: 1.8em; }
+        .timer-container { text-align: center; background: rgba(197, 160, 89, 0.1); padding: 12px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--gold); }
+        #countdown { font-family: 'Cinzel', serif; font-weight: bold; font-size: 1.3em; color: var(--gold); text-shadow: 0 0 10px rgba(197, 160, 89, 0.5); }
+        .form-group { margin-bottom: 18px; }
+        .row { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+        .row div { flex: 1; min-width: 200px; }
+        label { display: block; margin-bottom: 6px; color: var(--gold); font-weight: bold; font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; }
+        input, textarea, select { width: 100%; padding: 12px; background: rgba(0,0,0,0.6); border: 1px solid #444; border-radius: 5px; color: white; box-sizing: border-box; font-family: 'Raleway', sans-serif; font-size: 0.95em; }
+        input:focus, textarea:focus { border-color: var(--gold); outline: none; }
+        .hint { font-size: 0.7em; color: #999; margin-top: 4px; font-style: italic; }
         button { width: 100%; padding: 16px; background: var(--gold); color: black; border: none; border-radius: 5px; font-family: 'Cinzel', serif; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1.1em; margin-top: 10px; }
-        button:hover { background: #e0b86d; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4); }
-        button:disabled { background: #333; color: #777; cursor: not-allowed; }
-        .footer { text-align: center; margin-top: 25px; font-size: 0.8em; color: #555; letter-spacing: 1px; }
+        button:disabled { background: #333; color: #666; cursor: not-allowed; }
+        .footer { text-align: center; margin-top: 20px; font-size: 0.75em; color: #555; letter-spacing: 1px; text-transform: uppercase; }
     </style>
 </head>
 <body>
@@ -26,79 +29,90 @@
 <div class="container">
     <h1>Hogwarts Orión</h1>
     <div class="timer-container">
-        <span style="font-size: 0.8em; letter-spacing: 1px;">EL PLAZO FINALIZA EN:</span><br>
-        <div id="countdown">Cargando cronómetro...</div>
+        <span style="font-size: 0.75em; letter-spacing: 1px;">EL PLAZO FINALIZA EN:</span><br>
+        <div id="countdown">Iniciando...</div>
     </div>
     
     <form id="copaForm">
+        <div class="row">
+            <div>
+                <label>Nombre y Apellido Mágico</label>
+                <input type="text" id="nombre" placeholder="Tu nombre en el rol" required>
+            </div>
+            <div>
+                <label>Distintivo / Rango</label>
+                <input type="text" id="distintivo" placeholder="Ej: Prefecto Slytherin" required>
+            </div>
+        </div>
+
         <div class="form-group">
             <label>Nombre de la Temática</label>
-            <input type="text" id="tematica" placeholder="Ej: Mitología Nórdica" required>
+            <input type="text" id="tematica" placeholder="Ej: Mitología Egipcia" required>
         </div>
+
         <div class="form-group">
-            <label>Estructura de la Copa (Máx 3)</label>
+            <label>Estructura de la Copa</label>
             <select id="cantBandos" required>
-                <option value="2">2 Bandos (Duelo Directo)</option>
-                <option value="3" selected>3 Bandos (Triple Amenaza)</option>
+                <option value="2">2 Bandos (Enfrentamiento)</option>
+                <option value="3" selected>3 Bandos (Triple Conflicto)</option>
             </select>
         </div>
+
         <div class="form-group">
             <label>Nombres y Emojis de los Bandos</label>
-            <textarea id="casas" rows="2" placeholder="Ej: 1. Asgard ⚡, 2. Midgard 🌿, 3. Helheim ❄️" required></textarea>
+            <textarea id="casas" rows="2" placeholder="Ej: 1. Anubis ⚖️, 2. Ra ☀️, 3. Bastet 🐱" required></textarea>
         </div>
+
         <div class="form-group">
-            <label>Explicación y Significado</label>
-            <textarea id="descripcion" rows="4" placeholder="Representación de cada bando y estética..." required></textarea>
+            <label>Explicación de la Propuesta</label>
+            <textarea id="descripcion" rows="4" placeholder="¿Por qué esta temática? Detalla la estética..." required></textarea>
         </div>
+
         <div class="form-group">
-            <label>URL de Imagen o Moodboard (Opcional)</label>
-            <input type="url" id="imagen" placeholder="https://imgur.com/tu-imagen.jpg">
+            <label>Links de Imágenes (Pinterest, Imgur, etc.)</label>
+            <textarea id="linksFotos" rows="3" placeholder="Pega aquí los enlaces de las fotos separadas por comas..."></textarea>
+            <div class="hint">Puedes subir tus fotos a Imgur o Pinterest y pegar los links aquí.</div>
         </div>
-        <button type="submit" id="btnEnviar">ENVIAR AL DIRECTORADO</button>
+
+        <button type="submit" id="btnEnviar">ENVIAR PROPUESTA</button>
     </form>
-    <div class="footer">DIRECCIÓN DE HOGWARTS ORIÓN 🖤</div>
+    <div class="footer">Dirección • Hogwarts Orión 2026</div>
 </div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
   import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-  // Configuración con tus credenciales actualizadas
   const firebaseConfig = {
     apiKey: "AIzaSyDsOko6tg0T-3XiOu273zHQXZaBcdd3nzA",
     authDomain: "propuestas-2ab6e.firebaseapp.com",
-    databaseURL: "https://propuestas-2ab6e-default-rtdb.firebaseio.com",
     projectId: "propuestas-2ab6e",
-    storageBucket: "propuestas-2ab6e.firebasestorage.app",
+    storageBucket: "propuestas-2ab6e.appspot.com",
     messagingSenderId: "930723763277",
-    appId: "1:930723763277:web:3cb40a4f08cbc24c743804",
-    measurementId: "G-FV736H0CKE"
+    appId: "1:930723763277:web:3cb40a4f08cbc24c743804"
   };
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // TIEMPO LÍMITE: 2 días (48 horas) a partir de ahora
-  const fechaLimite = new Date().getTime() + (2 * 24 * 60 * 60 * 1000);
-
-  const timer = setInterval(function() {
-    const ahora = new Date().getTime();
-    const distancia = fechaLimite - ahora;
-    const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
-    const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
-    const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
-
-    document.getElementById("countdown").innerHTML = dias + "d " + horas + "h " + minutos + "m " + segundos + "s ";
-
-    if (distancia < 0) {
-      clearInterval(timer);
-      document.getElementById("countdown").innerHTML = "VOTACIÓN FINALIZADA";
+  // Temporizador 2 días
+  const deadline = new Date().getTime() + (2 * 24 * 60 * 60 * 1000);
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = deadline - now;
+    if (diff < 0) {
+      document.getElementById("countdown").innerHTML = "PLAZO CERRADO";
       document.getElementById("btnEnviar").disabled = true;
-      document.getElementById("btnEnviar").innerText = "PLAZO CERRADO";
+      return;
     }
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById("countdown").innerHTML = d + "d " + h + "h " + m + "m " + s + "s ";
   }, 1000);
 
+  // Envío a Firestore
   document.getElementById('copaForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('btnEnviar');
@@ -107,23 +121,23 @@
 
     try {
       await addDoc(collection(db, "propuestas_copa"), {
+        autor: document.getElementById('nombre').value,
+        distintivo: document.getElementById('distintivo').value,
         tematica: document.getElementById('tematica').value,
         bandos: document.getElementById('cantBandos').value,
         detalles_bandos: document.getElementById('casas').value,
         descripcion: document.getElementById('descripcion').value,
-        url_imagen: document.getElementById('imagen').value,
-        timestamp: new Date().toISOString()
+        links_imagenes: document.getElementById('linksFotos').value,
+        fecha: new Date().toISOString()
       });
-      alert("¡Propuesta enviada con éxito! Mucha suerte.");
+
+      alert("¡Propuesta enviada con éxito!");
       document.getElementById('copaForm').reset();
-    } catch (error) {
-      console.error(error);
-      alert("Error al enviar. Asegúrate de haber publicado las Reglas en Firestore.");
+    } catch (err) {
+      alert("Error al enviar. Revisa las reglas de Firestore.");
     } finally {
-      if (fechaLimite - new Date().getTime() > 0) {
-        btn.disabled = false;
-        btn.innerText = "ENVIAR AL DIRECTORADO";
-      }
+      btn.disabled = false;
+      btn.innerText = "ENVIAR PROPUESTA";
     }
   });
 </script>
