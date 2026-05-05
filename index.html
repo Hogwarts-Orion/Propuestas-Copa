@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Copa - Hogwarts Orión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-bg: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Raleway', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.2);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .timer-container {
+            text-align: center;
+            background: rgba(197, 160, 89, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px dashed var(--gold);
+        }
+
+        #countdown {
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 1.4em;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            box-sizing: border-box;
+            font-family: 'Raleway', sans-serif;
+            font-size: 1em;
+        }
+
+        textarea { resize: none; }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--gold);
+            outline: none;
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        .hint {
+            font-size: 0.75em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--gold);
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #e0b86d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+        }
+
+        button:disabled {
+            background: #333;
+            color: #777;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.8em;
+            color: #555;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hogwarts Orión</h1>
+    
+    <div class="timer-container">
+        <span style="font-size: 0.8em; letter-spacing: 1px;">EL PLAZO FINALIZA EN:</span><br>
+        <div id="countdown">Iniciando...</div>
+    </div>
+    
+    <form id="copaForm">
+        <div class="form-group">
+            <label>Nombre de la Temática</label>
+            <input type="text" id="tematica" placeholder="Ej: Mitología Nórdica" required>
+        </div>
+
+        <div class="form-group">
+            <label>Estructura de la Copa</label>
+            <select id="cantBandos" required>
+                <option value="2">2 Bandos (Duelo Directo)</option>
+                <option value="3" selected>3 Bandos (Triple Amenaza)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nombres y Emojis de los Bandos</label>
+            <textarea id="casas" rows="2" placeholder="Ej: 1. Asgard ⚡, 2. Midgard 🌿, 3. Helheim ❄️" required></textarea>
+            <div class="hint">Recuerda: Máximo 3 casas.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Representación y Significado</label>
+            <textarea id="descripcion" rows="4" placeholder="Explica brevemente de qué trata la temática..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>URL de Imagen o Moodboard (Opcional)</label>
+            <input type="url" id="imagen" placeholder="https://imgur.com/tu-imagen.jpg">
+        </div>
+
+        <button type="submit" id="btnEnviar">ENVIAR AL DIRECTORADO</button>
+    </form>
+    
+    <div class="footer">DIRECCIÓN DE HOGWARTS ORIÓN 🖤</div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  // --- REEMPLAZA ESTO CON TUS CREDENCIALES DE FIREBASE ---
+  const firebaseConfig = {
+    apiKey: "PEGAR_AQUI",
+    authDomain: "PEGAR_AQUI",
+    projectId: "PEGAR_AQUI",
+    storageBucket: "PEGAR_AQUI",
+    messagingSenderId: "PEGAR_AQUI",
+    appId: "PEGAR_AQUI"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // --- CONFIGURACIÓN DE TIEMPO: 2 DÍAS EXACTOS ---
+  // Se calcula el tiempo de cierre (48 horas desde el momento actual)
+  const fechaLimite = new Date().getTime() + (2 * 24 * 60 * 60 * 1000);
+
+  const timer = setInterval(function() {
+    const ahora = new Date().getTime();
+    const distancia = fechaLimite - ahora;
+
+    const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML = dias + "d " + horas + "h " + minutos + "m " + segundos + "s ";
+
+    if (distancia < 0) {
+      clearInterval(timer);
+      document.getElementById("countdown").innerHTML = "VOTACIÓN FINALIZADA";
+      document.getElementById("btnEnviar").disabled = true;
+      document.getElementById("btnEnviar").innerText = "PLAZO CERRADO";
+    }
+  }, 1000);
+
+  // --- ENVÍO DE DATOS ---
+  document.getElementById('copaForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btnEnviar');
+    btn.disabled = true;
+    btn.innerText = "ENVIANDO...";
+
+    try {
+      await addDoc(collection(db, "propuestas_copa"), {
+        tematica: document.getElementById('tematica').value,
+        bandos: document.getElementById('cantBandos').value,
+        detalles_bandos: document.getElementById('casas').value,
+        descripcion: document.getElementById('descripcion').value,
+        url_imagen: document.getElementById('imagen').value,
+        timestamp: new Date().toISOString()
+      });
+      alert("Propuesta enviada correctamente. ¡Mucha suerte!");
+      document.getElementById('copaForm').reset();
+    } catch (error) {
+      console.error(error);
+      alert("Error al conectar con el servidor. Revisa tu conexión.");
+    } finally {
+      if (fechaLimite - new Date().getTime() > 0) {
+        btn.disabled = false;
+        btn.innerText = "ENVIAR AL DIRECTORADO";
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
+
