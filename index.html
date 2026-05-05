@@ -30,18 +30,18 @@
     <h1>Hogwarts Orión</h1>
     <div class="timer-container">
         <span style="font-size: 0.75em; letter-spacing: 1px;">EL PLAZO FINALIZA EN:</span><br>
-        <div id="countdown">Iniciando...</div>
+        <div id="countdown">Sincronizando...</div>
     </div>
     
     <form id="copaForm">
         <div class="row">
             <div>
                 <label>Nombre Mágico</label>
-                <input type="text" id="nombre" placeholder="Tu nombre en el rol" required>
+                <input type="text" id="nombre" placeholder="Coloca tu nombre mágico" required>
             </div>
             <div>
                 <label>Distintivos</label>
-                <input type="text" id="distintivo" placeholder="Ej: Prefecto de Slytherin" required>
+                <input type="text" id="distintivo" placeholder="Coloca tu distintivo" required>
             </div>
         </div>
 
@@ -71,7 +71,7 @@
         <div class="form-group">
             <label>Links de Imágenes (Pinterest, Imgur, etc.)</label>
             <textarea id="linksFotos" rows="3" placeholder="Pega los enlaces de las fotos aquí..."></textarea>
-            <div class="hint">Sube tus fotos a una nube y pega los links para que el Director las vea.</div>
+            <div class="hint">Sube tus fotos a una nube y pega los links aquí.</div>
         </div>
 
         <button type="submit" id="btnEnviar">ENVIAR PROPUESTA</button>
@@ -95,9 +95,9 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // --- FECHA DE CIERRE FIJA PARA TODOS ---
-  // Formato: Año, Mes (0-11), Día, Hora, Minutos
-  const deadline = new Date(2026, 4, 7, 22, 0, 0).getTime(); // 7 de Mayo a las 22:00hs
+  // --- FECHA DE CIERRE GLOBAL ---
+  // 7 de Mayo de 2026 a las 22:00hs
+  const deadline = new Date(2026, 4, 7, 22, 0, 0).getTime();
 
   const timer = setInterval(() => {
     const now = new Date().getTime();
@@ -136,10 +136,10 @@
         fecha_envio: new Date().toISOString()
       });
 
-      alert("¡Tu propuesta ha sido recibida por el Directorado!");
+      alert("¡Tu propuesta ha sido recibida con éxito!");
       document.getElementById('copaForm').reset();
     } catch (err) {
-      alert("Error al enviar. Intenta más tarde.");
+      alert("Error al enviar. Intenta de nuevo.");
     } finally {
       if (deadline - new Date().getTime() > 0) {
         btn.disabled = false;
