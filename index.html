@@ -36,12 +36,12 @@
     <form id="copaForm">
         <div class="row">
             <div>
-                <label>Nombre y Apellido Mágico</label>
+                <label>Nombre Mágico</label>
                 <input type="text" id="nombre" placeholder="Tu nombre en el rol" required>
             </div>
             <div>
-                <label>Distintivo / Rango</label>
-                <input type="text" id="distintivo" placeholder="Ej: Prefecto Slytherin" required>
+                <label>Distintivos</label>
+                <input type="text" id="distintivo" placeholder="Ej: Prefecto de Slytherin" required>
             </div>
         </div>
 
@@ -70,8 +70,8 @@
 
         <div class="form-group">
             <label>Links de Imágenes (Pinterest, Imgur, etc.)</label>
-            <textarea id="linksFotos" rows="3" placeholder="Pega aquí los enlaces de las fotos separadas por comas..."></textarea>
-            <div class="hint">Puedes subir tus fotos a Imgur o Pinterest y pegar los links aquí.</div>
+            <textarea id="linksFotos" rows="3" placeholder="Pega los enlaces de las fotos aquí..."></textarea>
+            <div class="hint">Sube tus fotos a una nube y pega los links para que el Director las vea.</div>
         </div>
 
         <button type="submit" id="btnEnviar">ENVIAR PROPUESTA</button>
@@ -95,16 +95,22 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // Temporizador 2 días
-  const deadline = new Date().getTime() + (2 * 24 * 60 * 60 * 1000);
-  setInterval(() => {
+  // --- FECHA DE CIERRE FIJA PARA TODOS ---
+  // Formato: Año, Mes (0-11), Día, Hora, Minutos
+  const deadline = new Date(2026, 4, 7, 22, 0, 0).getTime(); // 7 de Mayo a las 22:00hs
+
+  const timer = setInterval(() => {
     const now = new Date().getTime();
     const diff = deadline - now;
+    
     if (diff < 0) {
+      clearInterval(timer);
       document.getElementById("countdown").innerHTML = "PLAZO CERRADO";
       document.getElementById("btnEnviar").disabled = true;
+      document.getElementById("btnEnviar").innerText = "INSCRIPCIONES FINALIZADAS";
       return;
     }
+
     const d = Math.floor(diff / (1000 * 60 * 60 * 24));
     const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -112,7 +118,6 @@
     document.getElementById("countdown").innerHTML = d + "d " + h + "h " + m + "m " + s + "s ";
   }, 1000);
 
-  // Envío a Firestore
   document.getElementById('copaForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('btnEnviar');
@@ -121,23 +126,25 @@
 
     try {
       await addDoc(collection(db, "propuestas_copa"), {
-        autor: document.getElementById('nombre').value,
-        distintivo: document.getElementById('distintivo').value,
+        autor_magico: document.getElementById('nombre').value,
+        distintivos: document.getElementById('distintivo').value,
         tematica: document.getElementById('tematica').value,
         bandos: document.getElementById('cantBandos').value,
         detalles_bandos: document.getElementById('casas').value,
         descripcion: document.getElementById('descripcion').value,
         links_imagenes: document.getElementById('linksFotos').value,
-        fecha: new Date().toISOString()
+        fecha_envio: new Date().toISOString()
       });
 
-      alert("¡Propuesta enviada con éxito!");
+      alert("¡Tu propuesta ha sido recibida por el Directorado!");
       document.getElementById('copaForm').reset();
     } catch (err) {
-      alert("Error al enviar. Revisa las reglas de Firestore.");
+      alert("Error al enviar. Intenta más tarde.");
     } finally {
-      btn.disabled = false;
-      btn.innerText = "ENVIAR PROPUESTA";
+      if (deadline - new Date().getTime() > 0) {
+        btn.disabled = false;
+        btn.innerText = "ENVIAR PROPUESTA";
+      }
     }
   });
 </script>
