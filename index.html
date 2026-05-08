@@ -3,150 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Propuesta de Copa - Hogwarts Orión</title>
+    <title>Votación de Copa - Hogwarts Orión</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
     <style>
-        :root { --gold: #c5a059; --dark-bg: #0a0a0a; --glass: rgba(255, 255, 255, 0.05); }
-        body { background-color: var(--dark-bg); color: white; font-family: 'Raleway', sans-serif; margin: 0; padding: 15px; background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); }
-        .container { max-width: 600px; margin: 0 auto; background: var(--glass); padding: 25px; border-radius: 15px; border: 1px solid var(--gold); box-shadow: 0 0 20px rgba(197, 160, 89, 0.2); }
-        h1 { font-family: 'Cinzel', serif; text-align: center; color: var(--gold); letter-spacing: 2px; margin-bottom: 5px; font-size: 1.8em; }
-        .timer-container { text-align: center; background: rgba(197, 160, 89, 0.1); padding: 12px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--gold); }
-        #countdown { font-family: 'Cinzel', serif; font-weight: bold; font-size: 1.3em; color: var(--gold); text-shadow: 0 0 10px rgba(197, 160, 89, 0.5); }
-        .form-group { margin-bottom: 18px; }
-        .row { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-        .row div { flex: 1; min-width: 200px; }
-        label { display: block; margin-bottom: 6px; color: var(--gold); font-weight: bold; font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; }
-        input, textarea, select { width: 100%; padding: 12px; background: rgba(0,0,0,0.6); border: 1px solid #444; border-radius: 5px; color: white; box-sizing: border-box; font-family: 'Raleway', sans-serif; font-size: 0.95em; }
+        :root { --gold: #c5a059; --dark-bg: #0a0a0a; --glass: rgba(255, 255, 255, 0.08); --gold-glow: rgba(197, 160, 89, 0.3); }
+        body { background-color: var(--dark-bg); color: white; font-family: 'Raleway', sans-serif; margin: 0; padding: 20px; background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); min-height: 100vh; }
+        
+        .header { text-align: center; margin-bottom: 40px; }
+        h1 { font-family: 'Cinzel', serif; color: var(--gold); letter-spacing: 4px; font-size: 2.5em; margin-bottom: 10px; text-shadow: 0 0 15px var(--gold-glow); }
+        .subtitle { font-size: 0.9em; letter-spacing: 2px; color: #aaa; text-transform: uppercase; }
+
+        /* Galería de Propuestas */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .card { background: var(--glass); border: 1px solid rgba(197, 160, 89, 0.2); border-radius: 15px; padding: 25px; transition: 0.3s; display: flex; flex-direction: column; }
+        .card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .card h3 { font-family: 'Cinzel', serif; color: var(--gold); margin-top: 0; border-bottom: 1px solid var(--gold-glow); padding-bottom: 10px; letter-spacing: 1px; }
+        .card p { font-size: 0.95em; line-height: 1.6; color: #ddd; flex-grow: 1; margin: 15px 0; }
+        .card .meta { font-size: 0.75em; color: var(--gold); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .btn-vote { background: var(--gold); color: black; border: none; padding: 14px; border-radius: 5px; font-family: 'Cinzel', serif; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; margin-top: 15px; font-size: 1em; }
+        .btn-vote:hover { background: #e0b86d; letter-spacing: 1px; box-shadow: 0 0 15px var(--gold-glow); }
+
+        /* Modal de Voto */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+        .modal-content { background: #111; border: 1px solid var(--gold); padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; position: relative; box-shadow: 0 0 30px rgba(0,0,0,1); }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.8em; cursor: pointer; color: var(--gold); }
+
+        input, textarea { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid #333; border-radius: 5px; color: white; margin-bottom: 15px; box-sizing: border-box; font-family: 'Raleway', sans-serif; font-size: 1em; }
         input:focus, textarea:focus { border-color: var(--gold); outline: none; }
-        .hint { font-size: 0.7em; color: #999; margin-top: 4px; font-style: italic; }
-        button { width: 100%; padding: 16px; background: var(--gold); color: black; border: none; border-radius: 5px; font-family: 'Cinzel', serif; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1.1em; margin-top: 10px; }
-        button:disabled { background: #333; color: #666; cursor: not-allowed; }
-        .footer { text-align: center; margin-top: 20px; font-size: 0.75em; color: #555; letter-spacing: 1px; text-transform: uppercase; }
+        label { display: block; margin-bottom: 5px; color: var(--gold); font-size: 0.8em; font-weight: bold; text-transform: uppercase; }
+
+        #loading { text-align: center; font-family: 'Cinzel', serif; color: var(--gold); margin-top: 50px; font-size: 1.2em; letter-spacing: 2px; }
+        .success-msg { text-align: center; color: var(--gold); font-family: 'Cinzel', serif; padding: 20px; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Hogwarts Orión</h1>
-    <div class="timer-container">
-        <span style="font-size: 0.75em; letter-spacing: 1px;">EL PLAZO FINALIZA EN:</span><br>
-        <div id="countdown">Sincronizando...</div>
+<div class="header">
+    <h1>Gran Votación</h1>
+    <p class="subtitle">Hogwarts Orión • Elección de Temática</p>
+</div>
+
+<div id="loading">Invocando las propuestas...</div>
+<div class="gallery" id="proposalGallery"></div>
+
+<div class="modal" id="voteModal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <h2 id="modalTitle" style="font-family: 'Cinzel', serif; color: var(--gold); margin-top: 0; font-size: 1.5em;">Cargando...</h2>
+        <form id="voteForm">
+            <input type="hidden" id="selectedProposalId">
+            <input type="hidden" id="selectedProposalName">
+            
+            <label>Nombre Mágico</label>
+            <input type="text" id="voterName" placeholder="Coloca tu nombre mágico" required>
+            
+            <label>Distintivos</label>
+            <input type="text" id="voterDistintivo" placeholder="Coloca tu distintivo" required>
+            
+            <label>¿Por qué crees que es la opción correcta?</label>
+            <textarea id="voterReason" rows="4" placeholder="Justifica tu elección mística..." required></textarea>
+            
+            <button type="submit" class="btn-vote" id="submitVote">CONFIRMAR VOTO MÁGICO</button>
+        </form>
     </div>
-    
-    <form id="copaForm">
-        <div class="row">
-            <div>
-                <label>Nombre Mágico</label>
-                <input type="text" id="nombre" placeholder="Coloca tu nombre mágico" required>
-            </div>
-            <div>
-                <label>Distintivos</label>
-                <input type="text" id="distintivo" placeholder="Coloca tu distintivo" required>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>Nombre de la Temática</label>
-            <input type="text" id="tematica" placeholder="Ej: Mitología Egipcia" required>
-        </div>
-
-        <div class="form-group">
-            <label>Estructura de la Copa</label>
-            <select id="cantBandos" required>
-                <option value="2">2 Bandos (Enfrentamiento)</option>
-                <option value="3" selected>3 Bandos (Triple Conflicto)</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label>Nombres y Emojis de los Bandos</label>
-            <textarea id="casas" rows="2" placeholder="Ej: 1. Anubis ⚖️, 2. Ra ☀️, 3. Bastet 🐱" required></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>Explicación de la Propuesta</label>
-            <textarea id="descripcion" rows="4" placeholder="¿Por qué esta temática? Detalla la estética..." required></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>Links de Imágenes (Pinterest, Imgur, etc.)</label>
-            <textarea id="linksFotos" rows="3" placeholder="Pega los enlaces de las fotos aquí..."></textarea>
-            <div class="hint">Sube tus fotos a una nube y pega los links aquí.</div>
-        </div>
-
-        <button type="submit" id="btnEnviar">ENVIAR PROPUESTA</button>
-    </form>
-    <div class="footer">Dirección • Hogwarts Orión 2026</div>
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDsOko6tg0T-3XiOu273zHQXZaBcdd3nzA",
-    authDomain: "propuestas-2ab6e.firebaseapp.com",
-    projectId: "propuestas-2ab6e",
-    storageBucket: "propuestas-2ab6e.appspot.com",
-    messagingSenderId: "930723763277",
-    appId: "1:930723763277:web:3cb40a4f08cbc24c743804"
-  };
+    // Tu configuración de Firebase
+    const firebaseConfig = {
+        apiKey: "AIzaSyDsOko6tg0T-3XiOu273zHQXZaBcdd3nzA",
+        authDomain: "propuestas-2ab6e.firebaseapp.com",
+        projectId: "propuestas-2ab6e",
+        storageBucket: "propuestas-2ab6e.appspot.com",
+        messagingSenderId: "930723763277",
+        appId: "1:930723763277:web:3cb40a4f08cbc24c743804"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-  // --- FECHA DE CIERRE GLOBAL ---
-  // 7 de Mayo de 2026 a las 22:00hs
-  const deadline = new Date(2026, 4, 7, 22, 0, 0).getTime();
+    // Cargar Propuestas de la Base de Datos
+    async function loadProposals() {
+        const gallery = document.getElementById('proposalGallery');
+        const loading = document.getElementById('loading');
+        
+        try {
+            const querySnapshot = await getDocs(collection(db, "propuestas_copa"));
+            loading.style.display = 'none';
+            
+            if(querySnapshot.empty) {
+                gallery.innerHTML = "<p style='text-align:center; grid-column: 1/-1;'>No hay propuestas disponibles para votar.</p>";
+                return;
+            }
 
-  const timer = setInterval(() => {
-    const now = new Date().getTime();
-    const diff = deadline - now;
-    
-    if (diff < 0) {
-      clearInterval(timer);
-      document.getElementById("countdown").innerHTML = "PLAZO CERRADO";
-      document.getElementById("btnEnviar").disabled = true;
-      document.getElementById("btnEnviar").innerText = "INSCRIPCIONES FINALIZADAS";
-      return;
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="meta">Postulado por: ${data.autor_magico}</div>
+                    <h3>${data.tematica}</h3>
+                    <p>${data.descripcion}</p>
+                    <div style="font-size: 0.8em; color: var(--gold); border-top: 1px solid #333; padding-top: 10px;">
+                        <strong>Estructura:</strong> ${data.detalles_bandos}
+                    </div>
+                    <button class="btn-vote" onclick="openVoteModal('${doc.id}', '${data.tematica}')">ELEGIR ESTA OPCIÓN</button>
+                `;
+                gallery.appendChild(card);
+            });
+        } catch (e) {
+            loading.innerHTML = "Error al conectar con la red Flu.";
+            console.error(e);
+        }
     }
 
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const s = Math.floor((diff % (1000 * 60)) / 1000);
-    document.getElementById("countdown").innerHTML = d + "d " + h + "h " + m + "m " + s + "s ";
-  }, 1000);
+    // Funciones del Modal
+    window.openVoteModal = (id, title) => {
+        document.getElementById('selectedProposalId').value = id;
+        document.getElementById('selectedProposalName').value = title;
+        document.getElementById('modalTitle').innerText = "Votar por: " + title;
+        document.getElementById('voteModal').style.display = 'flex';
+    };
 
-  document.getElementById('copaForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('btnEnviar');
-    btn.disabled = true;
-    btn.innerText = "ENVIANDO...";
+    document.getElementById('closeModal').onclick = () => {
+        document.getElementById('voteModal').style.display = 'none';
+    };
 
-    try {
-      await addDoc(collection(db, "propuestas_copa"), {
-        autor_magico: document.getElementById('nombre').value,
-        distintivos: document.getElementById('distintivo').value,
-        tematica: document.getElementById('tematica').value,
-        bandos: document.getElementById('cantBandos').value,
-        detalles_bandos: document.getElementById('casas').value,
-        descripcion: document.getElementById('descripcion').value,
-        links_imagenes: document.getElementById('linksFotos').value,
-        fecha_envio: new Date().toISOString()
-      });
+    // Procesar el Voto
+    document.getElementById('voteForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitVote');
+        const voterNameRaw = document.getElementById('voterName').value.trim();
+        const voterNameID = voterNameRaw.toLowerCase(); // Para control de duplicados
+        
+        btn.disabled = true;
+        btn.innerText = "VERIFICANDO REGISTROS...";
 
-      alert("¡Tu propuesta ha sido recibida con éxito!");
-      document.getElementById('copaForm').reset();
-    } catch (err) {
-      alert("Error al enviar. Intenta de nuevo.");
-    } finally {
-      if (deadline - new Date().getTime() > 0) {
-        btn.disabled = false;
-        btn.innerText = "ENVIAR PROPUESTA";
-      }
-    }
-  });
+        try {
+            // 1. Control de un solo voto por Nombre Mágico
+            const q = query(collection(db, "votos_copa"), where("voter_id", "==", voterNameID));
+            const checkSnapshot = await getDocs(q);
+
+            if (!checkSnapshot.empty) {
+                alert("Este nombre mágico ya ha emitido su voto. Solo se permite un voto por persona.");
+                btn.disabled = false;
+                btn.innerText = "CONFIRMAR VOTO MÁGICO";
+                return;
+            }
+
+            // 2. Guardar el voto en una nueva colección
+            await addDoc(collection(db, "votos_copa"), {
+                propuesta_id: document.getElementById('selectedProposalId').value,
+                tematica_votada: document.getElementById('selectedProposalName').value,
+                voter_name: voterNameRaw,
+                voter_id: voterNameID, 
+                voter_distintivo: document.getElementById('voterDistintivo').value,
+                reason: document.getElementById('voterReason').value,
+                fecha: new Date().toISOString()
+            });
+
+            document.getElementById('voteForm').innerHTML = `
+                <div class='success-msg'>
+                    <h3>¡Voto Sellado!</h3>
+                    <p>Tu elección ha sido registrada exitosamente.</p>
+                </div>`;
+            
+            setTimeout(() => { location.reload(); }, 2500);
+
+        } catch (err) {
+            console.error(err);
+            alert("Error de conexión. Intenta de nuevo.");
+            btn.disabled = false;
+            btn.innerText = "CONFIRMAR VOTO MÁGICO";
+        }
+    });
+
+    loadProposals();
 </script>
 </body>
 </html>
