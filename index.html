@@ -3,77 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Votación de Copa - Hogwarts Orión</title>
+    <title>Resultados de la Copa - Hogwarts Orión</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
     <style>
         :root { --gold: #c5a059; --dark-bg: #0a0a0a; --glass: rgba(255, 255, 255, 0.08); --gold-glow: rgba(197, 160, 89, 0.3); }
-        body { background-color: var(--dark-bg); color: white; font-family: 'Raleway', sans-serif; margin: 0; padding: 20px; background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); min-height: 100vh; }
+        body { background-color: var(--dark-bg); color: white; font-family: 'Raleway', sans-serif; margin: 0; padding: 20px; background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
         
-        .header { text-align: center; margin-bottom: 40px; }
-        h1 { font-family: 'Cinzel', serif; color: var(--gold); letter-spacing: 4px; font-size: 2.5em; margin-bottom: 10px; text-shadow: 0 0 15px var(--gold-glow); }
+        .header { text-align: center; margin-bottom: 30px; margin-top: 20px; }
+        h1 { font-family: 'Cinzel', serif; color: var(--gold); letter-spacing: 4px; font-size: 2.2em; margin-bottom: 10px; text-shadow: 0 0 15px var(--gold-glow); }
         .subtitle { font-size: 0.9em; letter-spacing: 2px; color: #aaa; text-transform: uppercase; }
 
-        /* Galería de Propuestas */
-        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
-        .card { background: var(--glass); border: 1px solid rgba(197, 160, 89, 0.2); border-radius: 15px; padding: 25px; transition: 0.3s; display: flex; flex-direction: column; }
-        .card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-        .card h3 { font-family: 'Cinzel', serif; color: var(--gold); margin-top: 0; border-bottom: 1px solid var(--gold-glow); padding-bottom: 10px; letter-spacing: 1px; }
-        .card p { font-size: 0.95em; line-height: 1.6; color: #ddd; flex-grow: 1; margin: 15px 0; }
-        .card .meta { font-size: 0.75em; color: var(--gold); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        /* Estilo del Ganador */
+        .winner-card { background: linear-gradient(145deg, rgba(197, 160, 89, 0.15), rgba(0,0,0,0.4)); border: 2px solid var(--gold); border-radius: 20px; padding: 40px; max-width: 600px; width: 90%; text-align: center; box-shadow: 0 0 40px var(--gold-glow); animation: glow 2s infinite alternate; margin-bottom: 40px; }
+        @keyframes glow { from { box-shadow: 0 0 20px var(--gold-glow); } to { box-shadow: 0 0 50px rgba(197, 160, 89, 0.6); } }
         
-        .btn-vote { background: var(--gold); color: black; border: none; padding: 14px; border-radius: 5px; font-family: 'Cinzel', serif; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; margin-top: 15px; font-size: 1em; }
-        .btn-vote:hover { background: #e0b86d; letter-spacing: 1px; box-shadow: 0 0 15px var(--gold-glow); }
+        .winner-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 2.5em; margin: 10px 0; text-transform: uppercase; }
+        .crown { font-size: 4em; margin-bottom: 10px; display: block; }
+        .vote-count { font-family: 'Cinzel', serif; color: #fff; font-size: 1.2em; opacity: 0.8; letter-spacing: 1px; }
 
-        /* Modal de Voto */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
-        .modal-content { background: #111; border: 1px solid var(--gold); padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; position: relative; box-shadow: 0 0 30px rgba(0,0,0,1); }
-        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.8em; cursor: pointer; color: var(--gold); }
+        /* Otros resultados */
+        .results-list { width: 90%; max-width: 600px; background: var(--glass); border-radius: 15px; padding: 20px; border: 1px solid rgba(197, 160, 89, 0.2); }
+        .result-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .result-item:last-child { border: none; }
+        .result-name { font-weight: bold; color: #ddd; }
+        .result-bar-bg { flex-grow: 1; height: 8px; background: rgba(255,255,255,0.1); margin: 0 15px; border-radius: 4px; overflow: hidden; }
+        .result-bar-fill { height: 100%; background: var(--gold); transition: width 1s ease-out; }
 
-        input, textarea { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid #333; border-radius: 5px; color: white; margin-bottom: 15px; box-sizing: border-box; font-family: 'Raleway', sans-serif; font-size: 1em; }
-        input:focus, textarea:focus { border-color: var(--gold); outline: none; }
-        label { display: block; margin-bottom: 5px; color: var(--gold); font-size: 0.8em; font-weight: bold; text-transform: uppercase; }
-
-        #loading { text-align: center; font-family: 'Cinzel', serif; color: var(--gold); margin-top: 50px; font-size: 1.2em; letter-spacing: 2px; }
-        .success-msg { text-align: center; color: var(--gold); font-family: 'Cinzel', serif; padding: 20px; }
+        #loading { text-align: center; font-family: 'Cinzel', serif; color: var(--gold); margin-top: 50px; }
+        .footer { text-align: center; margin-top: 40px; font-size: 0.75em; color: #555; letter-spacing: 1px; text-transform: uppercase; }
     </style>
 </head>
 <body>
 
 <div class="header">
-    <h1>Gran Votación</h1>
-    <p class="subtitle">Hogwarts Orión • Elección de Temática</p>
+    <p class="subtitle">Hogwarts Orión presenta</p>
+    <h1>La Temática Elegida</h1>
 </div>
 
-<div id="loading">Invocando las propuestas...</div>
-<div class="gallery" id="proposalGallery"></div>
+<div id="loading">Consultando los registros del Ministerio...</div>
 
-<div class="modal" id="voteModal">
-    <div class="modal-content">
-        <span class="close-modal" id="closeModal">&times;</span>
-        <h2 id="modalTitle" style="font-family: 'Cinzel', serif; color: var(--gold); margin-top: 0; font-size: 1.5em;">Cargando...</h2>
-        <form id="voteForm">
-            <input type="hidden" id="selectedProposalId">
-            <input type="hidden" id="selectedProposalName">
-            
-            <label>Nombre Mágico</label>
-            <input type="text" id="voterName" placeholder="Coloca tu nombre mágico" required>
-            
-            <label>Distintivos</label>
-            <input type="text" id="voterDistintivo" placeholder="Coloca tu distintivo" required>
-            
-            <label>¿Por qué crees que es la opción correcta?</label>
-            <textarea id="voterReason" rows="4" placeholder="Justifica tu elección mística..." required></textarea>
-            
-            <button type="submit" class="btn-vote" id="submitVote">CONFIRMAR VOTO MÁGICO</button>
-        </form>
+<div id="winnerContainer" style="display: none; width: 100%; display: flex; flex-direction: column; align-items: center;">
+    <div class="winner-card">
+        <span class="crown">🏆</span>
+        <div class="subtitle">Propuesta Ganadora</div>
+        <h2 id="winnerName" class="winner-title">Cargando...</h2>
+        <p id="winnerDesc" style="font-style: italic; color: #ccc; margin-bottom: 20px;"></p>
+        <div class="vote-count" id="totalVotes">0 Votos Mágicos</div>
+    </div>
+
+    <div class="results-list" id="otherResults">
+        <h3 style="font-family: 'Cinzel', serif; color: var(--gold); margin-top: 0; font-size: 1em; text-align: center; text-transform: uppercase;">Recuento Total</h3>
+        <!-- Los otros resultados se cargan aquí -->
     </div>
 </div>
 
+<div class="footer">Dirección • Hogwarts Orión 2026</div>
+
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getFirestore, collection, getDocs, addDoc, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-    // Tu configuración de Firebase
     const firebaseConfig = {
         apiKey: "AIzaSyDsOko6tg0T-3XiOu273zHQXZaBcdd3nzA",
         authDomain: "propuestas-2ab6e.firebaseapp.com",
@@ -86,103 +75,68 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Cargar Propuestas de la Base de Datos
-    async function loadProposals() {
-        const gallery = document.getElementById('proposalGallery');
-        const loading = document.getElementById('loading');
-        
+    async function calculateWinner() {
         try {
-            const querySnapshot = await getDocs(collection(db, "propuestas_copa"));
-            loading.style.display = 'none';
+            const votesSnapshot = await getDocs(collection(db, "votos_copa"));
+            const proposalsSnapshot = await getDocs(collection(db, "propuestas_copa"));
             
-            if(querySnapshot.empty) {
-                gallery.innerHTML = "<p style='text-align:center; grid-column: 1/-1;'>No hay propuestas disponibles para votar.</p>";
-                return;
-            }
+            let voteCounts = {};
+            let totalVotes = 0;
 
-            querySnapshot.forEach((doc) => {
+            // Contar votos
+            votesSnapshot.forEach(doc => {
                 const data = doc.data();
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = `
-                    <div class="meta">Postulado por: ${data.autor_magico}</div>
-                    <h3>${data.tematica}</h3>
-                    <p>${data.descripcion}</p>
-                    <div style="font-size: 0.8em; color: var(--gold); border-top: 1px solid #333; padding-top: 10px;">
-                        <strong>Estructura:</strong> ${data.detalles_bandos}
-                    </div>
-                    <button class="btn-vote" onclick="openVoteModal('${doc.id}', '${data.tematica}')">ELEGIR ESTA OPCIÓN</button>
-                `;
-                gallery.appendChild(card);
+                const theme = data.tematica_votada;
+                voteCounts[theme] = (voteCounts[theme] || 0) + 1;
+                totalVotes++;
             });
+
+            // Convertir a array y ordenar
+            let sortedResults = Object.entries(voteCounts).sort((a, b) => b[1] - a[1]);
+
+            if (sortedResults.length > 0) {
+                const winnerTheme = sortedResults[0][0];
+                const winnerVotes = sortedResults[0][1];
+
+                // Buscar la descripción del ganador
+                let winnerDescription = "La comunidad ha decidido el futuro.";
+                proposalsSnapshot.forEach(doc => {
+                    if(doc.data().tematica === winnerTheme) {
+                        winnerDescription = doc.data().descripcion.substring(0, 150) + "...";
+                    }
+                });
+
+                // Mostrar ganador
+                document.getElementById('winnerName').innerText = winnerTheme;
+                document.getElementById('winnerDesc').innerText = winnerDescription;
+                document.getElementById('totalVotes').innerText = winnerVotes + " Votos Mágicos";
+
+                // Mostrar lista completa
+                const list = document.getElementById('otherResults');
+                sortedResults.forEach(([name, count]) => {
+                    const pct = (count / totalVotes) * 100;
+                    const item = document.createElement('div');
+                    item.className = 'result-item';
+                    item.innerHTML = `
+                        <span class="result-name">${name}</span>
+                        <div class="result-bar-bg"><div class="result-bar-fill" style="width: ${pct}%"></div></div>
+                        <span style="font-family: 'Cinzel', serif; color: var(--gold);">${count}</span>
+                    `;
+                    list.appendChild(item);
+                });
+
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('winnerContainer').style.display = 'flex';
+            } else {
+                document.getElementById('loading').innerText = "Aún no se han registrado votos mágicos.";
+            }
         } catch (e) {
-            loading.innerHTML = "Error al conectar con la red Flu.";
             console.error(e);
+            document.getElementById('loading').innerText = "Error al leer los pergaminos.";
         }
     }
 
-    // Funciones del Modal
-    window.openVoteModal = (id, title) => {
-        document.getElementById('selectedProposalId').value = id;
-        document.getElementById('selectedProposalName').value = title;
-        document.getElementById('modalTitle').innerText = "Votar por: " + title;
-        document.getElementById('voteModal').style.display = 'flex';
-    };
-
-    document.getElementById('closeModal').onclick = () => {
-        document.getElementById('voteModal').style.display = 'none';
-    };
-
-    // Procesar el Voto
-    document.getElementById('voteForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = document.getElementById('submitVote');
-        const voterNameRaw = document.getElementById('voterName').value.trim();
-        const voterNameID = voterNameRaw.toLowerCase(); // Para control de duplicados
-        
-        btn.disabled = true;
-        btn.innerText = "VERIFICANDO REGISTROS...";
-
-        try {
-            // 1. Control de un solo voto por Nombre Mágico
-            const q = query(collection(db, "votos_copa"), where("voter_id", "==", voterNameID));
-            const checkSnapshot = await getDocs(q);
-
-            if (!checkSnapshot.empty) {
-                alert("Este nombre mágico ya ha emitido su voto. Solo se permite un voto por persona.");
-                btn.disabled = false;
-                btn.innerText = "CONFIRMAR VOTO MÁGICO";
-                return;
-            }
-
-            // 2. Guardar el voto en una nueva colección
-            await addDoc(collection(db, "votos_copa"), {
-                propuesta_id: document.getElementById('selectedProposalId').value,
-                tematica_votada: document.getElementById('selectedProposalName').value,
-                voter_name: voterNameRaw,
-                voter_id: voterNameID, 
-                voter_distintivo: document.getElementById('voterDistintivo').value,
-                reason: document.getElementById('voterReason').value,
-                fecha: new Date().toISOString()
-            });
-
-            document.getElementById('voteForm').innerHTML = `
-                <div class='success-msg'>
-                    <h3>¡Voto Sellado!</h3>
-                    <p>Tu elección ha sido registrada exitosamente.</p>
-                </div>`;
-            
-            setTimeout(() => { location.reload(); }, 2500);
-
-        } catch (err) {
-            console.error(err);
-            alert("Error de conexión. Intenta de nuevo.");
-            btn.disabled = false;
-            btn.innerText = "CONFIRMAR VOTO MÁGICO";
-        }
-    });
-
-    loadProposals();
+    calculateWinner();
 </script>
 </body>
 </html>
